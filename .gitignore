@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Docker / local env
+.env
+.env.*
+!.env.example
+
+# MinerU / datos procesados / archivos sensibles
+data/
+uploads/
+outputs/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Archivos de documentos sensibles
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+
+# Sistema
+.DS_Store
+Thumbs.db

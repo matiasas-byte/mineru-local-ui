@@ -1,0 +1,25 @@
+services:
+  mineru-backend:
+    build:
+      context: ./backend
+    container_name: mineru-backend
+    environment:
+      DATA_DIR: /data
+      MINERU_BACKEND: pipeline
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  mineru-frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8001/api
+    container_name: mineru-frontend
+    depends_on:
+      - mineru-backend
+    ports:
+      - "3001:80"
+    restart: unless-stopped
